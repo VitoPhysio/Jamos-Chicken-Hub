@@ -1,0 +1,10 @@
+CREATE OR REPLACE FUNCTION public.bootstrap_jamos_owner() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF lower(NEW.email)='jamoschickenhub@gmail.com' AND NEW.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'super_admin'),(NEW.id,'admin') ON CONFLICT(user_id,role) DO NOTHING; END IF; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.bootstrap_jamos_owner() FROM public,anon,authenticated;
+CREATE TRIGGER bootstrap_jamos_owner AFTER INSERT OR UPDATE OF email_confirmed_at,email ON auth.users FOR EACH ROW EXECUTE FUNCTION public.bootstrap_jamos_owner();
+INSERT INTO public.user_roles(user_id,role) SELECT id,r.role::public.app_role FROM auth.users CROSS JOIN (VALUES('super_admin'),('admin')) r(role) WHERE lower(email)='jamoschickenhub@gmail.com' AND email_confirmed_at IS NOT NULL ON CONFLICT(user_id,role) DO NOTHING;
+CREATE POLICY "Admins read all orders" ON public.orders FOR SELECT TO authenticated USING(public.has_role(auth.uid(),'admin'));
+CREATE POLICY "Admins read all order items" ON public.order_items FOR SELECT TO authenticated USING(public.has_role(auth.uid(),'admin'));
+CREATE OR REPLACE FUNCTION public.add_jamos_admin(p_email text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE target uuid; BEGIN IF NOT public.has_role(auth.uid(),'super_admin') THEN RAISE EXCEPTION 'Only the super admin can add admins'; END IF; SELECT id INTO target FROM auth.users WHERE lower(email)=lower(trim(p_email)) AND email_confirmed_at IS NOT NULL; IF target IS NULL THEN RAISE EXCEPTION 'That person must create and confirm their account first'; END IF; INSERT INTO public.user_roles(user_id,role) VALUES(target,'admin') ON CONFLICT(user_id,role) DO NOTHING; END $$;
+REVOKE EXECUTE ON FUNCTION public.add_jamos_admin(text) FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.add_jamos_admin(text) TO authenticated;
+GRANT SELECT ON public.orders, public.order_items TO authenticated;
