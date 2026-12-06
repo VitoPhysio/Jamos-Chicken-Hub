@@ -1,0 +1,4 @@
+DROP FUNCTION public.add_jamos_admin(text);
+CREATE FUNCTION public.add_jamos_admin(p_email text,p_actor uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE target uuid; BEGIN IF NOT public.has_role(p_actor,'super_admin') THEN RAISE EXCEPTION 'Only the super admin can add admins'; END IF; SELECT id INTO target FROM auth.users WHERE lower(email)=lower(trim(p_email)) AND email_confirmed_at IS NOT NULL; IF target IS NULL THEN RAISE EXCEPTION 'That person must create and confirm their account first'; END IF; INSERT INTO public.user_roles(user_id,role) VALUES(target,'admin') ON CONFLICT(user_id,role) DO NOTHING; END $$;
+REVOKE EXECUTE ON FUNCTION public.add_jamos_admin(text,uuid) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.add_jamos_admin(text,uuid) TO service_role;

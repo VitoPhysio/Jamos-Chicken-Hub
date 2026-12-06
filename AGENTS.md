@@ -40,3 +40,5 @@ use the editor.
 - Guest order detail access requires the original cart capability; signed-in access requires matching verified ownership. No email-based guest lookup.
 
 - Order receipt routes are client-rendered because account ownership uses browser bearer sessions; keep responses private/no-store and verify ownership on every fetch.
+
+- Admin order reads use authenticated RLS; super-admin delegation rechecks roles server-side and uses a service-only RPC. Owner bootstrapping requires confirmed email, never client metadata.
