@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Pricing logic lives in src/features/catalog/pricing.ts; every sale type (weight/unit/package) goes through lineTotal — one rule for web, admin and future Android app.
+- Business modules go in src/features/<module>; shared layout in src/components/layout — keeps customer, admin and logic separated per the brief.
+- Catalog categories/products come from the database, never hardcoded (Phase 2) — owner must configure them.
+- Admin dashboard will live under src/routes/admin/ guarded by a user_roles table — roles never on profiles.

@@ -1,0 +1,9 @@
+# Jamos Chicken Hub — Roadmap (~15 credits/day)
+- [x] Phase 1: Brand colours, layout, navigation, home page, page shells, pricing rule + test
+- [ ] Phase 2: Database (categories, products, sale types, weight steps, stock) + live Shop & product pages
+- [ ] Phase 3: Cart, checkout (collection/delivery), sign-in, orders
+- [ ] Phase 4: JAMOS Kitchen recipes, Bulk Orders form, About, Contact
+- [ ] Phase 5: Admin dashboard (products, stock, orders)
+- [ ] Phase 6: Suppliers, expenses, sales reports
+- [ ] Phase 7: Android app (Capacitor) + notifications
+- Waiting on: official logo upload; GitHub connection (Project settings → Git)
