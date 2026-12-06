@@ -1,0 +1,45 @@
+CREATE TABLE public.carts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), token_hash text NOT NULL UNIQUE, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.carts TO service_role;
+ALTER TABLE public.carts ENABLE ROW LEVEL SECURITY;
+CREATE TRIGGER carts_updated BEFORE UPDATE ON public.carts FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE TABLE public.cart_items (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), cart_id uuid NOT NULL REFERENCES public.carts(id) ON DELETE CASCADE, product_id uuid NOT NULL REFERENCES public.products(id), quantity numeric NOT NULL CHECK(quantity>0 AND quantity<=1000000), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE(cart_id,product_id));
+GRANT ALL ON public.cart_items TO service_role;
+ALTER TABLE public.cart_items ENABLE ROW LEVEL SECURITY;
+CREATE INDEX cart_items_product_idx ON public.cart_items(product_id);
+CREATE TRIGGER cart_items_updated BEFORE UPDATE ON public.cart_items FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE TABLE public.orders (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), order_number text NOT NULL UNIQUE DEFAULT ('JAMOS-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,12))), cart_id uuid NOT NULL REFERENCES public.carts(id), user_id uuid, customer_name text NOT NULL CHECK(length(customer_name) BETWEEN 1 AND 100), phone text NOT NULL CHECK(length(phone) BETWEEN 7 AND 25), email text CHECK(length(email)<=255), fulfilment text NOT NULL CHECK(fulfilment IN ('collection','delivery')), delivery_address text CHECK(length(delivery_address)<=500), instructions text CHECK(length(instructions)<=1000), preferred_time text CHECK(length(preferred_time)<=100), status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','under_review','confirmed','processing','ready_for_collection','dispatched','completed','cancelled','rejected')), payment_status text NOT NULL DEFAULT 'unpaid', subtotal numeric NOT NULL CHECK(subtotal>=0), delivery_fee numeric CHECK(delivery_fee>=0), total numeric CHECK(total>=0), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.orders TO authenticated;
+GRANT ALL ON public.orders TO service_role;
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Customers read own orders" ON public.orders FOR SELECT TO authenticated USING(user_id=auth.uid());
+CREATE INDEX orders_user_idx ON public.orders(user_id,created_at DESC);
+CREATE INDEX orders_cart_idx ON public.orders(cart_id);
+CREATE TRIGGER orders_updated BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE TABLE public.order_items (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), order_id uuid NOT NULL REFERENCES public.orders(id), product_id uuid NOT NULL REFERENCES public.products(id), product_name text NOT NULL, sale_type public.sale_type NOT NULL, unit_label text NOT NULL, unit_price numeric NOT NULL CHECK(unit_price>=0), quantity numeric NOT NULL CHECK(quantity>0), line_total numeric NOT NULL CHECK(line_total>=0), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.order_items TO authenticated;
+GRANT ALL ON public.order_items TO service_role;
+ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Customers read own order items" ON public.order_items FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.orders o WHERE o.id=order_id AND o.user_id=auth.uid()));
+CREATE INDEX order_items_order_idx ON public.order_items(order_id);
+CREATE INDEX order_items_product_idx ON public.order_items(product_id);
+CREATE TRIGGER order_items_updated BEFORE UPDATE ON public.order_items FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE FUNCTION public.submit_cart_order(p_cart uuid,p_user uuid,p_details jsonb,p_items jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+DECLARE v_id uuid; v_subtotal numeric; r record; v_p public.products%rowtype;
+BEGIN
+PERFORM 1 FROM public.carts WHERE id=p_cart FOR UPDATE;
+IF NOT FOUND THEN RAISE EXCEPTION 'Cart unavailable'; END IF;
+IF jsonb_array_length(p_items)=0 OR jsonb_array_length(p_items)>100 THEN RAISE EXCEPTION 'Cart is empty or too large'; END IF;
+IF (SELECT count(*) FROM public.cart_items WHERE cart_id=p_cart)<>jsonb_array_length(p_items) THEN RAISE EXCEPTION 'Cart changed, please review'; END IF;
+FOR r IN SELECT * FROM jsonb_to_recordset(p_items) AS x(product_id uuid,quantity numeric,unit_price numeric,line_total numeric) ORDER BY product_id LOOP
+SELECT * INTO v_p FROM public.products WHERE id=r.product_id FOR SHARE;
+IF NOT FOUND OR NOT v_p.is_active OR v_p.stock_quantity<r.quantity OR v_p.price<>r.unit_price THEN RAISE EXCEPTION 'Product availability or price changed, please review cart'; END IF;
+IF NOT EXISTS(SELECT 1 FROM public.cart_items WHERE cart_id=p_cart AND product_id=r.product_id AND quantity=r.quantity) THEN RAISE EXCEPTION 'Cart changed, please review'; END IF;
+END LOOP;
+SELECT sum(x.line_total) INTO v_subtotal FROM jsonb_to_recordset(p_items) AS x(line_total numeric);
+INSERT INTO public.orders(cart_id,user_id,customer_name,phone,email,fulfilment,delivery_address,instructions,preferred_time,subtotal,delivery_fee,total) VALUES(p_cart,p_user,p_details->>'customer_name',p_details->>'phone',nullif(p_details->>'email',''),p_details->>'fulfilment',p_details->>'delivery_address',p_details->>'instructions',p_details->>'preferred_time',v_subtotal,CASE WHEN p_details->>'fulfilment'='collection' THEN 0 ELSE NULL END,CASE WHEN p_details->>'fulfilment'='collection' THEN v_subtotal ELSE NULL END) RETURNING id INTO v_id;
+INSERT INTO public.order_items(order_id,product_id,product_name,sale_type,unit_label,unit_price,quantity,line_total) SELECT v_id,p.id,p.name,p.sale_type,p.unit_label,x.unit_price,x.quantity,x.line_total FROM jsonb_to_recordset(p_items) AS x(product_id uuid,quantity numeric,unit_price numeric,line_total numeric) JOIN public.products p ON p.id=x.product_id;
+DELETE FROM public.cart_items WHERE cart_id=p_cart;
+RETURN v_id;
+END $$;
+REVOKE ALL ON FUNCTION public.submit_cart_order(uuid,uuid,jsonb,jsonb) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.submit_cart_order(uuid,uuid,jsonb,jsonb) TO service_role;

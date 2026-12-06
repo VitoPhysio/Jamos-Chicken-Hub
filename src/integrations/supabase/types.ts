@@ -14,6 +14,71 @@ export type Database = {
   }
   public: {
     Tables: {
+      cart_items: {
+        Row: {
+          cart_id: string
+          created_at: string
+          id: string
+          product_id: string
+          quantity: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          created_at?: string
+          id?: string
+          product_id: string
+          quantity: number
+          updated_at?: string
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carts: {
+        Row: {
+          created_at: string
+          id: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -47,6 +112,136 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          line_total: number
+          order_id: string
+          product_id: string
+          product_name: string
+          quantity: number
+          sale_type: Database["public"]["Enums"]["sale_type"]
+          unit_label: string
+          unit_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          line_total: number
+          order_id: string
+          product_id: string
+          product_name: string
+          quantity: number
+          sale_type: Database["public"]["Enums"]["sale_type"]
+          unit_label: string
+          unit_price: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          line_total?: number
+          order_id?: string
+          product_id?: string
+          product_name?: string
+          quantity?: number
+          sale_type?: Database["public"]["Enums"]["sale_type"]
+          unit_label?: string
+          unit_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          cart_id: string
+          created_at: string
+          customer_name: string
+          delivery_address: string | null
+          delivery_fee: number | null
+          email: string | null
+          fulfilment: string
+          id: string
+          instructions: string | null
+          order_number: string
+          payment_status: string
+          phone: string
+          preferred_time: string | null
+          status: string
+          subtotal: number
+          total: number | null
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          created_at?: string
+          customer_name: string
+          delivery_address?: string | null
+          delivery_fee?: number | null
+          email?: string | null
+          fulfilment: string
+          id?: string
+          instructions?: string | null
+          order_number?: string
+          payment_status?: string
+          phone: string
+          preferred_time?: string | null
+          status?: string
+          subtotal: number
+          total?: number | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          customer_name?: string
+          delivery_address?: string | null
+          delivery_fee?: number | null
+          email?: string | null
+          fulfilment?: string
+          id?: string
+          instructions?: string | null
+          order_number?: string
+          payment_status?: string
+          phone?: string
+          preferred_time?: string | null
+          status?: string
+          subtotal?: number
+          total?: number | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
@@ -162,6 +357,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_cart_order: {
+        Args: { p_cart: string; p_details: Json; p_items: Json; p_user: string }
+        Returns: string
       }
     }
     Enums: {
