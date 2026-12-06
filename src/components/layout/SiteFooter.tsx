@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { mainNav } from "./nav";
+import logo from "../../assets/jamos_logo_full.png.asset.json";
 
 export function SiteFooter() {
   return (
     <footer className="bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
-          <p className="font-display text-xl font-bold">JAMOS Chicken Hub</p>
-          <p className="mt-2 text-sm opacity-80">Choose better. Buy the right amount. Cook it better.</p>
+          <img src={logo.url} alt="JAMOS Chicken Hub" loading="lazy" width={240} height={135} className="w-48 rounded-lg bg-card" />
+          <p className="mt-2 text-sm opacity-80">Chicken Your Way. Cook It Better.</p>
           <p className="mt-2 text-sm opacity-80">Nabusugwe Trading Centre, Uganda</p>
         </div>
         <ul className="space-y-1 text-sm">

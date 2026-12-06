@@ -2,14 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, ShoppingCart, User, X } from "lucide-react";
 import { mainNav } from "./nav";
+import logo from "../../assets/jamos_logo.png.asset.json";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
-        <Link to="/" className="min-w-0 truncate font-display text-xl font-bold text-primary">
-          JAMOS <span className="text-accent">Chicken Hub</span>
+        <Link to="/" className="min-w-0" aria-label="JAMOS Chicken Hub home">
+          <img src={logo.url} alt="JAMOS Chicken Hub" width={96} height={58} fetchPriority="high" className="h-14 w-auto" />
         </Link>
         <div className="flex shrink-0 items-center gap-1">
           <Link to="/cart" aria-label="Cart" className="rounded-full p-2 text-primary hover:bg-secondary"><ShoppingCart className="h-5 w-5" /></Link>

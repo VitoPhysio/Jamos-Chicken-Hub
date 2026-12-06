@@ -35,7 +35,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <p className="font-semibold text-highlight">Nabusugwe Trading Centre</p>
           <h1 className="mt-2 max-w-2xl font-display text-4xl font-bold leading-tight sm:text-6xl">
-            Choose better. Buy the right amount. <span className="text-accent">Cook it better.</span>
+            Chicken Your Way. <span className="text-accent">Cook It Better.</span>
           </h1>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/shop" className="rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground hover:opacity-90">Shop Chicken</Link>
