@@ -3,7 +3,7 @@ import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-q
 import { useServerFn } from '@tanstack/react-start';
 import { useState } from 'react';
 import { cartQuery } from '../features/ordering/queries';
-import { submitOrder } from '../features/ordering/ordering.functions';
+import { submitOrder, getCustomer } from '../features/ordering/ordering.functions';
 import { checkoutSchema, type CheckoutInput, orderTotals } from '../features/ordering/rules';
 import { actionClass, inputClass, pageClass, pageHead, Failure } from '../features/ordering/ui';
 import { formatUGX, lineTotal } from '../features/catalog/pricing';
@@ -22,6 +22,8 @@ function Checkout() {
   const mutation = useMutation({ mutationFn: submit, onSuccess: async ({ id }) => { await qc.invalidateQueries({ queryKey: ['cart'] }); await qc.invalidateQueries({ queryKey: ['customer'] }); await navigate({ to: '/orders/$id', params: { id } }); } });
   const [form, setForm] = useState<CheckoutInput>({ customer_name: '', phone: '', email: '', fulfilment: 'collection', delivery_address: '', instructions: '', preferred_time: '' });
   const [error, setError] = useState<string | null>(null);
+  const fetchCustomer = useServerFn(getCustomer);
+  const savedDetails = useMutation({ mutationFn: fetchCustomer, onSuccess: ({ profile, email }) => setForm(current => ({ ...current, customer_name: profile.display_name, phone: profile.phone, delivery_address: profile.delivery_address, email })) });
   const subtotal = items.reduce((sum, i) => sum + lineTotal(i.product.sale_type, i.product.price, i.quantity), 0);
   const totals = orderTotals(subtotal, form.fulfilment);
   function field(key: keyof Omit<CheckoutInput, 'fulfilment'>, label: string, required = false, maxLength = 100, type = 'text') { return <label className="block text-sm font-semibold">{label}<input required={required} maxLength={maxLength} type={type} className={inputClass} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} /></label>; }
@@ -30,6 +32,8 @@ function Checkout() {
     {!user && <p className="mt-5 rounded-lg bg-secondary p-4 text-sm">Continue as a guest, or <Link to="/auth" className="font-bold text-accent underline">sign in</Link> to keep your order history.</p>}
     <form onSubmit={e => { e.preventDefault(); const result = checkoutSchema.safeParse(form); if (!result.success) { setError(result.error.issues[0]?.message ?? 'Check your details.'); return; } setError(null); mutation.mutate({ data: result.data }); }} className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-5 rounded-2xl border border-border p-6"><h2 className="font-display text-2xl text-primary">Your details</h2>
+        {user && <button type="button" disabled={savedDetails.isPending} onClick={() => savedDetails.mutate({})} className="text-sm font-bold text-accent">{savedDetails.isPending ? 'Loading saved details…' : 'Use my saved details'}</button>}
+        {savedDetails.error && <Failure error={savedDetails.error} />}
         {field('customer_name', 'Customer name', true)}{field('phone', 'Telephone number', true, 25, 'tel')}{field('email', 'Email address (optional)', false, 255, 'email')}
         <fieldset><legend className="mb-3 text-sm font-semibold">How would you like your order?</legend><div className="grid gap-3 sm:grid-cols-2">{(['collection', 'delivery'] as const).map(value => <label key={value} className={`cursor-pointer rounded-xl border p-4 ${form.fulfilment === value ? 'border-primary bg-secondary' : 'border-border'}`}><input type="radio" name="fulfilment" value={value} checked={form.fulfilment === value} onChange={() => setForm({ ...form, fulfilment: value })} className="mr-2" /><strong className="capitalize">{value}</strong><p className="mt-2 text-xs text-muted-foreground">{value === 'collection' ? 'Collect at Nabusugwe Trading Centre. No delivery fee.' : 'Request delivery. Staff confirms availability and the fee.'}</p></label>)}</div></fieldset>
         {form.fulfilment === 'delivery' && field('delivery_address', 'Delivery location and directions', true, 500)}

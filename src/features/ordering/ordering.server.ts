@@ -73,7 +73,7 @@ export async function checkout(details: CheckoutInput) {
     validateQuantity(p, quantity);
     return { product_id: p.id, quantity, unit_price: p.price, line_total: lineTotal(p.sale_type, p.price, quantity) };
   });
-  const { data, error } = await supabaseAdmin.rpc('submit_cart_order', { p_cart: id, p_user: user?.id ?? null, p_details: details, p_items: items });
+  const { data, error } = await supabaseAdmin.rpc('submit_cart_order', { p_cart: id, ...(user ? { p_user: user.id } : {}), p_details: details, p_items: items });
   if (error) throw new Error('Your order could not be submitted. Review stock and quantities, then try again.');
   return { id: data };
 }

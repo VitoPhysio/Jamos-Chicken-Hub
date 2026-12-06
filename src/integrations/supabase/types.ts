@@ -387,7 +387,12 @@ export type Database = {
         Returns: boolean
       }
       submit_cart_order: {
-        Args: { p_cart: string; p_details: Json; p_items: Json; p_user: string }
+        Args: {
+          p_cart: string
+          p_details?: Json
+          p_items?: Json
+          p_user?: string
+        }
         Returns: string
       }
     }

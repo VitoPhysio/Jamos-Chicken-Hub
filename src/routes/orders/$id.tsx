@@ -4,6 +4,7 @@ import { orderQuery } from '../../features/ordering/queries';
 import { pageClass, pageHead, Status } from '../../features/ordering/ui';
 import { formatUGX } from '../../features/catalog/pricing';
 export const Route = createFileRoute('/orders/$id')({
+  ssr: false,
   loader: ({ context, params }) => context.queryClient.ensureQueryData(orderQuery(params.id)),
   head: () => pageHead('Order status', 'Review your order request and its current status.'),
   component: Order,
