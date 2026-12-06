@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { addCartItem } from "../../features/ordering/ordering.functions";
+import { validateQuantity } from "../../features/ordering/rules";
+import { Failure } from "../../features/ordering/ui";
 import { useState } from "react";
 import { productQuery } from "../../features/catalog/queries";
 import { formatUGX, lineTotal } from "../../features/catalog/pricing";
@@ -30,6 +34,10 @@ export const Route = createFileRoute("/shop/$slug")({
 function ProductPage() {
   const { slug } = Route.useParams();
   const { data: p } = useSuspenseQuery(productQuery(slug));
+  const queryClient = useQueryClient();
+  const add = useServerFn(addCartItem);
+  const mutation = useMutation({ mutationFn: add, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["cart"] }) });
+  const [validationError, setValidationError] = useState<Error | null>(null);
   const isWeight = p.sale_type === "weight";
   const [qty, setQty] = useState<number>(isWeight ? (p.weight_options[0] ?? p.min_quantity) : p.min_quantity);
   const [img, setImg] = useState(0);
@@ -78,9 +86,11 @@ function ProductPage() {
           <span className="text-sm">Total{isWeight ? ` for ${weightLabel(qty)}` : ""}</span>
           <span data-testid="total" className="text-2xl font-bold text-primary">{formatUGX(total)}</span>
         </div>
-        <button disabled={!available} className="mt-4 w-full rounded-full bg-accent py-3 font-bold text-accent-foreground disabled:opacity-50" title="Cart arrives in Phase 3">
-          {available ? "Add to cart (coming in Phase 3)" : "Sold out"}
+        <button disabled={!available || mutation.isPending} onClick={() => { try { validateQuantity(p, qty); setValidationError(null); mutation.mutate({ data: { productId: p.id, quantity: qty } }); } catch (e) { setValidationError(e instanceof Error ? e : new Error("Choose a valid quantity")); } }} className="mt-4 w-full rounded-full bg-accent py-3 font-bold text-accent-foreground disabled:opacity-50">
+          {mutation.isPending ? "Adding…" : available ? "Add to cart" : "Sold out"}
         </button>
+        {(mutation.error || validationError) && <Failure error={validationError ?? mutation.error} />}
+        {mutation.isSuccess && <p role="status" className="mt-3 font-semibold text-primary">Added to your cart. <Link to="/cart" className="underline">View cart</Link></p>}
       </div>
     </section>
   );

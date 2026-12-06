@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/layout/SiteHeader";
+import { AuthProvider } from "../features/auth/AuthProvider";
 import { SiteFooter } from "../components/layout/SiteFooter";
 
 function NotFoundComponent() {
@@ -128,13 +129,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col font-sans">
+      <AuthProvider><div className="flex min-h-screen flex-col font-sans">
         <SiteHeader />
         <main className="flex-1">
           <Outlet />
         </main>
         <SiteFooter />
-      </div>
+      </div></AuthProvider>
     </QueryClientProvider>
   );
 }

@@ -34,3 +34,7 @@ use the editor.
 - Business modules go in src/features/<module>; shared layout in src/components/layout — keeps customer, admin and logic separated per the brief.
 - Catalog categories/products come from the database, never hardcoded — owner configures them; public reads go through src/features/catalog server functions with the publishable key and RLS.
 - Admin dashboard will live under src/routes/admin/ guarded by a user_roles table — roles never on profiles.
+- Ordering lives in src/features/ordering: persistent carts use a random HttpOnly capability cookie whose hash is stored in the database; never expose cart hashes or accept client-supplied ownership.
+- Checkout validates current stock and calculates snapshot totals with lineTotal on the server; submit_cart_order commits orders/items and clears the cart atomically. Only service_role can execute it.
+- Supabase account pages live under _authenticated with client-side getUser gating; private functions revalidate users and use RLS. A single AuthProvider owns auth transitions and cache invalidation.
+- Guest order detail access requires the original cart capability; signed-in access requires matching verified ownership. No email-based guest lookup.

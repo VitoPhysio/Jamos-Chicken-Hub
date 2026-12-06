@@ -2,10 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, ShoppingCart, User, X } from "lucide-react";
 import { mainNav } from "./nav";
+import { useCustomerAuth } from "../../features/auth/AuthProvider";
 import logo from "../../assets/jamos_logo.png.asset.json";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { user } = useCustomerAuth();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
@@ -14,7 +16,7 @@ export function SiteHeader() {
         </Link>
         <div className="flex shrink-0 items-center gap-1">
           <Link to="/cart" aria-label="Cart" className="rounded-full p-2 text-primary hover:bg-secondary"><ShoppingCart className="h-5 w-5" /></Link>
-          <Link to="/account" aria-label="Account" className="rounded-full p-2 text-primary hover:bg-secondary"><User className="h-5 w-5" /></Link>
+          <Link to="/account" aria-label={user ? "My account" : "Sign in"} className="rounded-full p-2 text-primary hover:bg-secondary"><User className="h-5 w-5" /><span className="ml-1 text-xs font-semibold">{user ? "My account" : "Sign in"}</span></Link>
           <button aria-label="Menu" onClick={() => setOpen(!open)} className="rounded-full p-2 text-primary hover:bg-secondary lg:hidden">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

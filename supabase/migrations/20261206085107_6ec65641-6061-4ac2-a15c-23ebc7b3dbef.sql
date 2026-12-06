@@ -1,0 +1,13 @@
+CREATE POLICY "No direct cart access" ON public.carts FOR ALL TO anon,authenticated USING(false) WITH CHECK(false);
+CREATE POLICY "No direct cart item access" ON public.cart_items FOR ALL TO anon,authenticated USING(false) WITH CHECK(false);
+CREATE TABLE public.profiles(id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, display_name text NOT NULL DEFAULT '' CHECK(length(display_name)<=100), phone text NOT NULL DEFAULT '' CHECK(length(phone)<=25), delivery_address text NOT NULL DEFAULT '' CHECK(length(delivery_address)<=500),created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,UPDATE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own profile" ON public.profiles FOR SELECT TO authenticated USING(id=auth.uid());
+CREATE POLICY "Edit own profile" ON public.profiles FOR UPDATE TO authenticated USING(id=auth.uid()) WITH CHECK(id=auth.uid());
+CREATE TRIGGER profiles_updated BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE FUNCTION public.create_customer_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.profiles(id) VALUES(NEW.id) ON CONFLICT DO NOTHING; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.create_customer_profile() FROM public,anon,authenticated;
+CREATE TRIGGER create_customer_profile AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.create_customer_profile();
+INSERT INTO public.profiles(id) SELECT id FROM auth.users ON CONFLICT DO NOTHING;
