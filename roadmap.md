@@ -1,7 +1,8 @@
 # Jamos Chicken Hub — Roadmap (~15 credits/day)
 - [x] Phase 1: Brand colours, layout, navigation, home page, page shells, pricing rule + test
 - [x] Phase 2: Database (categories, products, sale types, weight steps, stock) + live Shop & product pages
-- [ ] Phase 3: Cart, checkout (collection/delivery), sign-in, saved customer details, orders
+- [x] Phase 3: Cart, checkout (collection/delivery), sign-in, saved customer details, orders
+- [ ] Phase 3 owner verification: real sign-in, email confirmation/recovery, profile saving and signed-in order history — automated sign-in unavailable for user-managed Supabase
 - [ ] Phase 4: JAMOS Kitchen recipes, Bulk Orders form, About, Contact
 - [ ] Phase 5: Admin dashboard (products, stock, orders)
 - [ ] Phase 6: Suppliers, expenses, sales reports
