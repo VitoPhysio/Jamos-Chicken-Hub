@@ -14,16 +14,159 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          allow_custom_weight: boolean
+          category_id: string
+          chicken_type: string
+          created_at: string
+          description: string | null
+          id: string
+          images: string[]
+          is_active: boolean
+          is_featured: boolean
+          min_quantity: number
+          name: string
+          preparation_info: string | null
+          price: number
+          quantity_step: number
+          sale_type: Database["public"]["Enums"]["sale_type"]
+          short_description: string | null
+          slug: string
+          stock_quantity: number
+          storage_condition: string | null
+          unit_label: string
+          updated_at: string
+          weight_options: number[]
+        }
+        ComputedFields: never
+        Insert: {
+          allow_custom_weight?: boolean
+          category_id: string
+          chicken_type: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          is_featured?: boolean
+          min_quantity?: number
+          name: string
+          preparation_info?: string | null
+          price: number
+          quantity_step?: number
+          sale_type: Database["public"]["Enums"]["sale_type"]
+          short_description?: string | null
+          slug: string
+          stock_quantity?: number
+          storage_condition?: string | null
+          unit_label?: string
+          updated_at?: string
+          weight_options?: number[]
+        }
+        Update: {
+          allow_custom_weight?: boolean
+          category_id?: string
+          chicken_type?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          is_featured?: boolean
+          min_quantity?: number
+          name?: string
+          preparation_info?: string | null
+          price?: number
+          quantity_step?: number
+          sale_type?: Database["public"]["Enums"]["sale_type"]
+          short_description?: string | null
+          slug?: string
+          stock_quantity?: number
+          storage_condition?: string | null
+          unit_label?: string
+          updated_at?: string
+          weight_options?: number[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "staff" | "customer"
+      sale_type: "weight" | "unit" | "package"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +293,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "staff", "customer"],
+      sale_type: ["weight", "unit", "package"],
+    },
   },
 } as const

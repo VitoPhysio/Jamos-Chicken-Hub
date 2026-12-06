@@ -17,9 +17,9 @@ export const Route = createFileRoute("/")({
 });
 
 const varieties = [
-  { name: "Broiler Chicken", note: "Whole, halves, breast, thighs, wings", from: 16000 },
-  { name: "Local Chicken", note: "Whole dressed indigenous birds", from: 35000 },
-  { name: "Edible Parts", note: "Liver, gizzards, hearts, feet", from: 8000 },
+  { slug: "broiler", name: "Broiler Chicken", note: "Whole, halves, breast, thighs, wings", from: 16000 },
+  { slug: "local", name: "Local Chicken", note: "Whole dressed indigenous birds", from: 35000 },
+  { slug: "edible-parts", name: "Edible Parts", note: "Liver, gizzards, hearts, feet", from: 8000 },
 ];
 const reasons = [
   { icon: Scale, title: "Buy by weight", text: "From 250g up — pay only for what you need." },
@@ -47,7 +47,7 @@ function Index() {
         <h2 className="font-display text-3xl font-bold text-primary">Our chicken</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {varieties.map((v) => (
-            <Link key={v.name} to="/shop" className="rounded-xl border border-border bg-card p-6 transition hover:border-accent">
+            <Link key={v.name} to="/shop" search={{ category: v.slug }} className="rounded-xl border border-border bg-card p-6 transition hover:border-accent">
               <h3 className="font-display text-xl font-semibold">{v.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{v.note}</p>
               <p className="mt-4 font-bold text-accent">From {formatUGX(v.from)}</p>

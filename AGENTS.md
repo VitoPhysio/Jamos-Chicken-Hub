@@ -32,5 +32,5 @@ use the editor.
 ## Project rules
 - Pricing logic lives in src/features/catalog/pricing.ts; every sale type (weight/unit/package) goes through lineTotal — one rule for web, admin and future Android app.
 - Business modules go in src/features/<module>; shared layout in src/components/layout — keeps customer, admin and logic separated per the brief.
-- Catalog categories/products come from the database, never hardcoded (Phase 2) — owner must configure them.
+- Catalog categories/products come from the database, never hardcoded — owner configures them; public reads go through src/features/catalog server functions with the publishable key and RLS.
 - Admin dashboard will live under src/routes/admin/ guarded by a user_roles table — roles never on profiles.

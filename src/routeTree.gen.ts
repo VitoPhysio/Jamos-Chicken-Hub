@@ -17,7 +17,8 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as KitchenRouteImport } from './routes/kitchen'
 import { Route as KitsRouteImport } from './routes/kits'
-import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ShopIndexRouteImport } from './routes/shop/index'
+import { Route as ShopSlugRouteImport } from './routes/shop/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,9 +60,14 @@ const KitsRoute = KitsRouteImport.update({
   path: '/kits',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopSlugRoute = ShopSlugRouteImport.update({
+  id: '/shop/$slug',
+  path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -74,7 +80,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
-  '/shop': typeof ShopRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/shop/': typeof ShopIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,7 +92,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
-  '/shop': typeof ShopRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/shop': typeof ShopIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -97,7 +105,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
-  '/shop': typeof ShopRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/shop/': typeof ShopIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -110,7 +119,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/kitchen'
     | '/kits'
-    | '/shop'
+    | '/shop/$slug'
+    | '/shop/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/kitchen'
     | '/kits'
+    | '/shop/$slug'
     | '/shop'
   id:
     | '__root__'
@@ -132,7 +143,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/kitchen'
     | '/kits'
-    | '/shop'
+    | '/shop/$slug'
+    | '/shop/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,7 +156,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   KitchenRoute: typeof KitchenRoute
   KitsRoute: typeof KitsRoute
-  ShopRoute: typeof ShopRoute
+  ShopSlugRoute: typeof ShopSlugRoute
+  ShopIndexRoute: typeof ShopIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -205,11 +218,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KitsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop': {
-      id: '/shop'
+    '/shop/': {
+      id: '/shop/'
       path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/$slug': {
+      id: '/shop/$slug'
+      path: '/shop/$slug'
+      fullPath: '/shop/$slug'
+      preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -224,7 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   KitchenRoute: KitchenRoute,
   KitsRoute: KitsRoute,
-  ShopRoute: ShopRoute,
+  ShopSlugRoute: ShopSlugRoute,
+  ShopIndexRoute: ShopIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
