@@ -17,11 +17,12 @@ import { Route as BulkOrdersRouteImport } from './routes/bulk-orders'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as KitchenRouteImport } from './routes/kitchen'
 import { Route as KitsRouteImport } from './routes/kits'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as KitchenIndexRouteImport } from './routes/kitchen/index'
+import { Route as KitchenSlugRouteImport } from './routes/kitchen/$slug'
 import { Route as OrdersIdRouteImport } from './routes/orders/$id'
 import { Route as ShopIndexRouteImport } from './routes/shop/index'
 import { Route as ShopSlugRouteImport } from './routes/shop/$slug'
@@ -65,11 +66,6 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KitchenRoute = KitchenRouteImport.update({
-  id: '/kitchen',
-  path: '/kitchen',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const KitsRoute = KitsRouteImport.update({
   id: '/kits',
   path: '/kits',
@@ -88,6 +84,16 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenIndexRoute = KitchenIndexRouteImport.update({
+  id: '/kitchen/',
+  path: '/kitchen/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenSlugRoute = KitchenSlugRouteImport.update({
+  id: '/kitchen/$slug',
+  path: '/kitchen/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersIdRoute = OrdersIdRouteImport.update({
@@ -114,13 +120,14 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/kitchen/$slug': typeof KitchenSlugRoute
   '/orders/$id': typeof OrdersIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/kitchen/': typeof KitchenIndexRoute
   '/shop/': typeof ShopIndexRoute
 }
 export interface FileRoutesByTo {
@@ -131,13 +138,14 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/kitchen/$slug': typeof KitchenSlugRoute
   '/orders/$id': typeof OrdersIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/kitchen': typeof KitchenIndexRoute
   '/shop': typeof ShopIndexRoute
 }
 export interface FileRoutesById {
@@ -150,13 +158,14 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/kitchen': typeof KitchenRoute
   '/kits': typeof KitsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/kitchen/$slug': typeof KitchenSlugRoute
   '/orders/$id': typeof OrdersIdRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/kitchen/': typeof KitchenIndexRoute
   '/shop/': typeof ShopIndexRoute
 }
 export interface FileRouteTypes {
@@ -169,13 +178,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/kitchen'
     | '/kits'
     | '/reset-password'
     | '/account'
+    | '/kitchen/$slug'
     | '/orders/$id'
     | '/shop/$slug'
     | '/admin/'
+    | '/kitchen/'
     | '/shop/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -186,13 +196,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/kitchen'
     | '/kits'
     | '/reset-password'
     | '/account'
+    | '/kitchen/$slug'
     | '/orders/$id'
     | '/shop/$slug'
     | '/admin'
+    | '/kitchen'
     | '/shop'
   id:
     | '__root__'
@@ -204,13 +215,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/kitchen'
     | '/kits'
     | '/reset-password'
     | '/_authenticated/account'
+    | '/kitchen/$slug'
     | '/orders/$id'
     | '/shop/$slug'
     | '/admin/'
+    | '/kitchen/'
     | '/shop/'
   fileRoutesById: FileRoutesById
 }
@@ -223,12 +235,13 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
-  KitchenRoute: typeof KitchenRoute
   KitsRoute: typeof KitsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  KitchenSlugRoute: typeof KitchenSlugRoute
   OrdersIdRoute: typeof OrdersIdRoute
   ShopSlugRoute: typeof ShopSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  KitchenIndexRoute: typeof KitchenIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
 }
 
@@ -290,13 +303,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kitchen': {
-      id: '/kitchen'
-      path: '/kitchen'
-      fullPath: '/kitchen'
-      preLoaderRoute: typeof KitchenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/kits': {
       id: '/kits'
       path: '/kits'
@@ -323,6 +329,20 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/': {
+      id: '/kitchen/'
+      path: '/kitchen'
+      fullPath: '/kitchen/'
+      preLoaderRoute: typeof KitchenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/$slug': {
+      id: '/kitchen/$slug'
+      path: '/kitchen/$slug'
+      fullPath: '/kitchen/$slug'
+      preLoaderRoute: typeof KitchenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders/$id': {
@@ -369,12 +389,13 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
-  KitchenRoute: KitchenRoute,
   KitsRoute: KitsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  KitchenSlugRoute: KitchenSlugRoute,
   OrdersIdRoute: OrdersIdRoute,
   ShopSlugRoute: ShopSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
+  KitchenIndexRoute: KitchenIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
 }
 export const routeTree = rootRouteImport

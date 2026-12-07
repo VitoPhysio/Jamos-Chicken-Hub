@@ -14,6 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      bulk_order_requests: {
+        Row: {
+          business_name: string
+          chicken_type: string
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          instructions: string | null
+          phone: string
+          preferred_date: string
+          quantity: number
+          quantity_unit: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_name: string
+          chicken_type: string
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          instructions?: string | null
+          phone: string
+          preferred_date: string
+          quantity: number
+          quantity_unit: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          business_name?: string
+          chicken_type?: string
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          instructions?: string | null
+          phone?: string
+          preferred_date?: string
+          quantity?: number
+          quantity_unit?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       cart_items: {
         Row: {
           cart_id: string

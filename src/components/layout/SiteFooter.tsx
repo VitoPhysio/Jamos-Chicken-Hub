@@ -14,8 +14,8 @@ export function SiteFooter() {
           {mainNav.map((n) => <li key={n.to}><Link to={n.to} className="opacity-80 hover:opacity-100">{n.label}</Link></li>)}
         </ul>
         <div className="text-sm opacity-80">
-          <p>Phone: +256 7XX XXX XXX</p>
-          <p>Email: hello@jamoschickenhub.com</p>
+          <p>Phone: <a href="tel:+256703980570">+256 703 980 570</a></p>
+          <p>Email: <a href="mailto:jamoschickenhub@gmail.com" className="break-all">jamoschickenhub@gmail.com</a></p>
         </div>
       </div>
       <p className="border-t border-sidebar-border py-4 text-center text-xs opacity-70">© {new Date().getFullYear()} JAMOS Chicken Hub</p>

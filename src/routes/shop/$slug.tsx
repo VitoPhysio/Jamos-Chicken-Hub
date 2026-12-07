@@ -10,6 +10,9 @@ import { formatUGX, lineTotal } from "../../features/catalog/pricing";
 import { inStock, priceLabel, weightLabel } from "../../features/catalog/format";
 
 export const Route = createFileRoute("/shop/$slug")({
+  validateSearch: (search: Record<string, unknown>): { quantity?: number } => ({
+    ...(typeof search["quantity"] === "number" && Number.isFinite(search["quantity"]) && search["quantity"] > 0 ? { quantity: search["quantity"] } : {}),
+  }),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(productQuery(params.slug)),
   head: ({ loaderData }) => ({
     meta: loaderData
@@ -33,13 +36,14 @@ export const Route = createFileRoute("/shop/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
+  const search = Route.useSearch();
   const { data: p } = useSuspenseQuery(productQuery(slug));
   const queryClient = useQueryClient();
   const add = useServerFn(addCartItem);
   const mutation = useMutation({ mutationFn: add, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["cart"] }) });
   const [validationError, setValidationError] = useState<Error | null>(null);
   const isWeight = p.sale_type === "weight";
-  const [qty, setQty] = useState<number>(isWeight ? (p.weight_options[0] ?? p.min_quantity) : p.min_quantity);
+  const [qty, setQty] = useState<number>(search.quantity ?? (isWeight ? (p.weight_options[0] ?? p.min_quantity) : p.min_quantity));
   const [img, setImg] = useState(0);
   const total = lineTotal(p.sale_type, p.price, qty);
   const available = inStock(p);
