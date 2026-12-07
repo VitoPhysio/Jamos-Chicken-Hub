@@ -42,3 +42,4 @@ use the editor.
 - Order receipt routes are client-rendered because account ownership uses browser bearer sessions; keep responses private/no-store and verify ownership on every fetch.
 
 - Admin order reads use authenticated RLS; super-admin delegation rechecks roles server-side and uses a service-only RPC. Owner bootstrapping requires confirmed email, never client metadata.
+- Kit concepts live in src/features/kits as editorial previews linked to Kitchen recipes, not catalog products; live kit sales require confirmed supply and database-backed inventory to avoid selling unapproved packs.

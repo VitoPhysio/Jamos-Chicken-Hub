@@ -4,6 +4,8 @@
 - [x] Phase 3: Cart, checkout (collection/delivery), sign-in, saved customer details, orders
 - [ ] Phase 3 owner verification: real sign-in, email confirmation/recovery, profile saving and signed-in order history — automated sign-in unavailable for user-managed Supabase
 - [x] Phase 4: Six full JAMOS Kitchen recipes with product links, Bulk Orders form + admin inbox, About, Contact
+- [x] Chicken Kits: five planned kit concepts with ingredient inspiration and recipe links; no live sales
+- [ ] Chicken Kits launch: waits on owner supply readiness, confirmed contents, pack sizes, prices, stock, allergen/storage details and product photos
 - [ ] Phase 5: Admin dashboard — owner/admin access and order inbox added; product/stock editing and order updates remain. Next: WhatsApp automation after connecting a Business account.
 - [ ] Phase 6: Suppliers, expenses, sales reports
 - [ ] Phase 7: Android app (Capacitor) + notifications
