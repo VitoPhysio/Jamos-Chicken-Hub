@@ -450,6 +450,7 @@ export type Database = {
       }
       update_jamos_order: {
         Args: {
+          p_actor: string
           p_delivery_fee: number
           p_id: string
           p_payment_status: string
