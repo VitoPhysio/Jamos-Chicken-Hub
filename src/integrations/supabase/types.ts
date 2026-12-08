@@ -448,6 +448,16 @@ export type Database = {
         }
         Returns: string
       }
+      update_jamos_order: {
+        Args: {
+          p_delivery_fee: number
+          p_id: string
+          p_payment_status: string
+          p_status: string
+          p_updated_at: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "staff" | "customer" | "super_admin"
