@@ -8,6 +8,7 @@ import { useState } from "react";
 import { productQuery } from "../../features/catalog/queries";
 import { formatUGX, lineTotal } from "../../features/catalog/pricing";
 import { inStock, priceLabel, weightLabel } from "../../features/catalog/format";
+import { productImages } from '../../features/catalog/illustrations';
 
 export const Route = createFileRoute("/shop/$slug")({
   validateSearch: (search: Record<string, unknown>): { quantity?: number } => ({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/shop/$slug")({
           { property: "og:description", content: loaderData.short_description ?? loaderData.name },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
-          ...(loaderData.images[0] ? [{ property: "og:image", content: loaderData.images[0] }, { name: "twitter:image", content: loaderData.images[0] }] : []),
+          ...(productImages(loaderData)[0]?.startsWith('https://') ? [{ property: "og:image", content: productImages(loaderData)[0] }, { name: "twitter:image", content: productImages(loaderData)[0] }] : []),
         ]
       : [{ title: "Product | Jamos Chicken Hub" }, { name: "robots", content: "noindex" }],
   }),
@@ -47,16 +48,17 @@ function ProductPage() {
   const [img, setImg] = useState(0);
   const total = lineTotal(p.sale_type, p.price, qty);
   const available = inStock(p);
+  const images = productImages(p);
   const details: [string, string | null][] = [["Chicken type", p.chicken_type], ["Preparation", p.preparation_info], ["Storage", p.storage_condition], ["Minimum order", isWeight ? weightLabel(p.min_quantity) : `${p.min_quantity} ${p.unit_label}`]];
 
   return (
     <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
       <div>
         <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
-          {p.images[img] && <img src={p.images[img]} alt={p.name} fetchPriority="high" width={800} height={600} className="h-full w-full object-cover" />}
+          {images[img] && <img src={images[img]} alt={p.name} fetchPriority="high" width={800} height={600} className="h-full w-full object-contain" />}
         </div>
-        {p.images.length > 1 && (
-          <div className="mt-3 flex gap-2">{p.images.map((src, i) => <button key={src} onClick={() => setImg(i)} className={`h-16 w-20 overflow-hidden rounded-md border-2 ${i === img ? "border-accent" : "border-transparent"}`}><img src={src} alt="" className="h-full w-full object-cover" /></button>)}</div>
+        {images.length > 1 && (
+          <div className="mt-3 flex gap-2">{images.map((src, i) => <button key={src} onClick={() => setImg(i)} className={`h-16 w-20 overflow-hidden rounded-md border-2 ${i === img ? "border-accent" : "border-transparent"}`}><img src={src} alt="" className="h-full w-full object-contain" /></button>)}</div>
         )}
       </div>
       <div>

@@ -1,13 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import type { Product } from "./catalog.functions";
 import { inStock, priceLabel } from "./format";
+import { productImages } from './illustrations';
 
 export function ProductCard({ p }: { p: Product }) {
   const available = inStock(p);
+  const image = productImages(p)[0];
   return (
     <Link to="/shop/$slug" params={{ slug: p.slug }} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:border-accent">
       <div className="aspect-[4/3] overflow-hidden bg-muted">
-        {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" width={800} height={600} className="h-full w-full object-cover transition group-hover:scale-105" />}
+        {image && <img src={image} alt={p.name} loading="lazy" width={800} height={600} className="h-full w-full object-contain transition group-hover:scale-105" />}
       </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.categories?.name} · {p.chicken_type}</p>

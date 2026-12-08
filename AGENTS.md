@@ -43,3 +43,4 @@ use the editor.
 
 - Admin order reads use authenticated RLS; super-admin delegation rechecks roles server-side and uses a service-only RPC. Owner bootstrapping requires confirmed email, never client metadata.
 - Kit concepts live in src/features/kits as editorial previews linked to Kitchen recipes, not catalog products; live kit sales require confirmed supply and database-backed inventory to avoid selling unapproved packs.
+- Catalogue illustrations are resolved in src/features/catalog/illustrations.ts for initial stock-photo URLs only; preserve owner-supplied images and keep cards/detail pages consistent.
