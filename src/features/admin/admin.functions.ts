@@ -32,7 +32,7 @@ export const updateOrder = createServerFn({ method: 'POST' }).middleware([requir
   if (order.error) throw new Error('Order not found.');
   validateOrderUpdate(order.data.fulfilment, data);
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const result = await supabaseAdmin.rpc('update_jamos_order', { p_actor: context.userId, p_id: data.id, p_status: data.status, p_payment_status: data.payment_status, ...(data.delivery_fee === null ? {} : { p_delivery_fee: data.delivery_fee }), p_updated_at: data.updated_at });
+  const result = await supabaseAdmin.rpc('update_jamos_order', { p_actor: context.userId, p_id: data.id, p_status: data.status, p_payment_status: data.payment_status, p_delivery_fee: data.delivery_fee as number, p_updated_at: data.updated_at });
   if (result.error) throw new Error('Order could not save. Refresh to check for another admin’s changes, then try again.');
   return { success: true };
 });

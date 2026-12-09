@@ -50,7 +50,7 @@ function ChickenKits() {
         {kitConcepts.map(kit => {
           const recipe = getRecipe(kit.recipeSlug);
           return <article key={kit.recipeSlug} className="overflow-hidden rounded-2xl border border-border bg-card">
-            <div className="flex items-center justify-between bg-secondary p-5"><CookingPot className="h-8 w-8 text-primary" aria-hidden="true" /><span className="rounded-full bg-background px-3 py-1 text-xs font-bold text-primary">Planned · Not on sale</span></div>
+            <div className="relative aspect-[4/3] bg-muted">{recipe ? <img src={recipe.image} alt={`${kit.name} meal`} width={600} height={450} loading="lazy" className="h-full w-full object-cover" /> : <CookingPot className="m-auto h-8 w-8 text-primary" aria-hidden="true" />}<span className="absolute right-3 top-3 rounded-full bg-background px-3 py-1 text-xs font-bold text-primary">Planned · Not on sale</span></div>
             <div className="p-5"><p className="text-xs font-bold uppercase tracking-wider text-accent">{kit.occasion}</p><h3 className="mt-2 font-display text-2xl font-semibold text-primary">{kit.name}</h3><p className="mt-3 text-sm text-muted-foreground">{kit.description}</p>
               <div className="mt-4 rounded-xl bg-secondary p-3 text-sm"><p className="font-bold text-primary">Suggested price: {formatUGX(kit.suggestedPrice)}</p><p className="mt-1">{kit.suggestedSize}</p><p className="mt-2 text-xs text-muted-foreground">Draft estimate · Stock not yet verified</p></div>
               <details className="mt-5 border-t border-border pt-4"><summary className="cursor-pointer font-semibold text-primary">Explore this kit idea</summary><div className="mt-4 text-sm">

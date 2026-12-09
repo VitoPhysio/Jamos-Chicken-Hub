@@ -8,7 +8,8 @@
 - [x] Product illustrations: replace mismatched catalogue stock images with accurate drawings and check shop/product pages
 - [x] Draft kit specifications: suggested contents, sizes and prices for owner review; no fabricated inventory or allergen-free claims
 - [ ] Chicken Kits launch: owner confirms ready to sell; waits on approval of suggested contents, pack sizes/prices, actual stock and verified allergen/storage details
-- [ ] Phase 5 in progress: redesigned admin workspace; order/payment/delivery-fee updates, bulk request progress, product/stock editing and verification. Cancellation leaves stock for staff to adjust manually.
+- [x] Phase 5: admin dashboard with tabs, order/payment/delivery-fee updates, bulk progress, product/stock editing (owner to verify signed in). Cancellation leaves stock for staff to adjust manually.
+- [x] Kitchen and Kits dish photos
 - [ ] WhatsApp automation: paused until WhatsApp Business is connected.
 - [ ] Phase 6: Suppliers, expenses, sales reports
 - [ ] Phase 7: Android app (Capacitor) + notifications
