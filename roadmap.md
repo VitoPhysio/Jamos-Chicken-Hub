@@ -11,6 +11,7 @@
 - [x] Phase 5: admin dashboard with tabs, order/payment/delivery-fee updates, bulk progress, product/stock editing (owner to verify signed in). Cancellation leaves stock for staff to adjust manually.
 - [x] Kitchen and Kits dish photos
 - [ ] WhatsApp automation: paused until WhatsApp Business is connected.
+- [ ] Add Kuroiler chicken to the shop (owner to supply price, sale type and stock; already named on the promo artwork)
 - [ ] Phase 6: Suppliers, expenses, sales reports
 - [ ] Phase 7: Android app (Capacitor) + notifications
 - Waiting on: real product list, prices and photos from owner; GitHub connection (Project settings → Git)
