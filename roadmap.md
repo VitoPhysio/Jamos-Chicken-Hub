@@ -11,7 +11,7 @@
 - [x] Phase 5: admin dashboard with tabs, order/payment/delivery-fee updates, bulk progress, product/stock editing (owner to verify signed in). Cancellation leaves stock for staff to adjust manually.
 - [x] Kitchen and Kits dish photos
 - [ ] WhatsApp automation: paused until WhatsApp Business is connected.
-- [ ] Add Kuroiler chicken across the shop, home, Kitchen, Kits and bulk requests; temporary UGX 35,000 whole-bird price and zero stock pending owner confirmation
+- [ ] Add Kuroiler chicken across the shop, home, Kitchen, Kits and bulk requests; owner-set starting price UGX 38,000 per whole bird, zero stock pending availability
 - [ ] Admin polish: approved-only dashboard menu, clearer order interaction and correct international WhatsApp links; customer decision: submitted orders only, never live carts
 - [ ] Add explicit country-code phone entry to checkout, saved profiles and bulk requests
 - [ ] Commit optimized local copies of all site artwork and the logo to GitHub
