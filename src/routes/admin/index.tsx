@@ -8,8 +8,9 @@ import { adminOrders, addAdmin, updateOrder, updateBulkRequest, updateProduct } 
 import { orderStatuses, paymentStatuses, bulkStatuses, statusLabel, confirmedTotal } from '@/features/admin/management';
 import { pageClass, pageHead, inputClass, actionClass, Failure } from '@/features/ordering/ui';
 import { formatUGX } from '@/features/catalog/pricing';
+import { whatsAppNumber } from '@/features/ordering/phone';
 
-const ordersQuery = () => queryOptions({ queryKey: ['admin-orders'], queryFn: () => adminOrders(), staleTime: 0 });
+const ordersQuery = () => queryOptions({ queryKey: ['admin-orders'], queryFn: () => adminOrders(), staleTime: 0, refetchInterval: 30000, refetchOnWindowFocus: true });
 type Data = Awaited<ReturnType<typeof adminOrders>>;
 const tabs = ['orders', 'bulk', 'products', 'team'] as const;
 
@@ -57,8 +58,11 @@ function Admin() {
 }
 
 function Orders({ data, filter }: { data: Data; filter?: string | undefined }) {
-  const list = filter ? data.orders.filter(o => o.status === filter) : data.orders;
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const list = data.orders.filter(o => (!filter || o.status === filter) && (!term || `${o.order_number} ${o.customer_name} ${o.phone}`.toLowerCase().includes(term)));
   return <>
+    <label className="mb-4 block max-w-md text-sm font-semibold">Find an order<input className={inputClass} value={query} onChange={e => setQuery(e.target.value)} placeholder="Order number, customer or phone" /></label>
     <div className="mb-4 flex flex-wrap gap-2"><Link to="/admin" search={{ tab: 'orders' }} className={`${pill} ${!filter ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>All</Link>{orderStatuses.map(s => <Link key={s} to="/admin" search={{ tab: 'orders', status: s }} className={`${pill} ${filter === s ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{statusLabel(s)}</Link>)}</div>
     <div className="space-y-4">{!list.length && <p>No orders here.</p>}{list.map(o => <OrderCard key={o.id} o={o} />)}</div>
   </>;
@@ -80,7 +84,7 @@ function OrderCard({ o }: { o: Data['orders'][number] }) {
         <label className="block text-sm font-semibold">Payment<select className={selectClass} value={payment} onChange={e => setPayment(e.target.value)}>{paymentStatuses.map(s => <option key={s} value={s}>{s}</option>)}</select></label>
         {o.fulfilment === 'delivery' && <label className="block text-sm font-semibold">Delivery fee (UGX)<input type="number" min={0} step={500} className={inputClass} value={fee} onChange={e => setFee(e.target.value)} placeholder="Confirm fee" /></label>}
         <p className="font-bold">Subtotal {formatUGX(o.subtotal)} · {total === null ? 'Total awaits delivery fee' : `Total ${formatUGX(total)}`}</p>
-        <div className="flex flex-wrap gap-3"><button disabled={save.isPending} className={actionClass}>{save.isPending ? 'Saving…' : 'Save changes'}</button><a className="self-center font-semibold text-accent" target="_blank" rel="noreferrer" href={`https://wa.me/${o.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${o.customer_name}, JAMOS Chicken Hub: your order ${o.order_number} is ${statusLabel(status).toLowerCase()}.${total !== null ? ` Total ${formatUGX(total)}.` : ''}`)}`}>Message customer ↗</a></div>
+        <div className="flex flex-wrap gap-3"><button disabled={save.isPending} className={actionClass}>{save.isPending ? 'Saving…' : 'Save changes'}</button><a className="self-center font-semibold text-accent" target="_blank" rel="noreferrer" href={`https://wa.me/${whatsAppNumber(o.phone)}?text=${encodeURIComponent(`Hello ${o.customer_name}, JAMOS Chicken Hub: your order ${o.order_number} is ${statusLabel(status).toLowerCase()}.${total !== null ? ` Total ${formatUGX(total)}.` : ''}`)}`}>Message customer ↗</a></div>
         {save.error && <Failure error={save.error} />}{save.isSuccess && <p role="status" className="text-sm text-primary">Saved.</p>}
       </form>
     </div>
@@ -94,7 +98,7 @@ function BulkCard({ r }: { r: Data['bulkRequests'][number] }) {
     <div className="flex flex-wrap justify-between gap-2"><strong className="text-primary">{r.business_name}</strong><span className={`${pill} ${tone(r.status)}`}>{r.status}</span></div>
     <p className="mt-2 text-sm">{r.contact_name} · <a className="font-semibold text-accent" href={`tel:${r.phone}`}>{r.phone}</a> · <a className="break-all text-muted-foreground" href={`mailto:${r.email}`}>{r.email}</a></p>
     <p className="mt-2 font-semibold">{r.quantity} {r.quantity_unit} · {r.chicken_type}</p><p className="text-sm">Preferred date: {new Date(`${r.preferred_date}T12:00:00`).toLocaleDateString('en-GB')}</p>{r.instructions && <p className="mt-2 text-sm italic">“{r.instructions}”</p>}
-    <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); save.mutate({ data: { id: r.id, updated_at: r.updated_at, status } }); }}><label className="text-sm font-semibold">Progress<select className={selectClass} value={status} onChange={e => setStatus(e.target.value)}>{bulkStatuses.map(s => <option key={s} value={s}>{s}</option>)}</select></label><button disabled={save.isPending} className={actionClass}>Save</button><a className="font-semibold text-accent" target="_blank" rel="noreferrer" href={`https://wa.me/${r.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${r.contact_name}, JAMOS Chicken Hub is following up on your bulk request for ${r.quantity} ${r.quantity_unit} of ${r.chicken_type}.`)}`}>WhatsApp ↗</a></form>
+    <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); save.mutate({ data: { id: r.id, updated_at: r.updated_at, status } }); }}><label className="text-sm font-semibold">Progress<select className={selectClass} value={status} onChange={e => setStatus(e.target.value)}>{bulkStatuses.map(s => <option key={s} value={s}>{s}</option>)}</select></label><button disabled={save.isPending} className={actionClass}>Save</button><a className="font-semibold text-accent" target="_blank" rel="noreferrer" href={`https://wa.me/${whatsAppNumber(r.phone)}?text=${encodeURIComponent(`Hello ${r.contact_name}, JAMOS Chicken Hub is following up on your bulk request for ${r.quantity} ${r.quantity_unit} of ${r.chicken_type}.`)}`}>WhatsApp ↗</a></form>
     {save.error && <Failure error={save.error} />}{save.isSuccess && <p role="status" className="text-sm text-primary">Saved.</p>}
   </article>;
 }

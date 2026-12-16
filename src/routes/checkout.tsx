@@ -8,6 +8,7 @@ import { checkoutSchema, type CheckoutInput, orderTotals } from '../features/ord
 import { actionClass, inputClass, pageClass, pageHead, Failure } from '../features/ordering/ui';
 import { formatUGX, lineTotal } from '../features/catalog/pricing';
 import { useCustomerAuth } from '../features/auth/AuthProvider';
+import { PhoneInput } from '../features/ordering/PhoneInput';
 export const Route = createFileRoute('/checkout')({
   loader: ({ context }) => context.queryClient.ensureQueryData(cartQuery()),
   head: () => pageHead('Checkout', 'Request collection or delivery from Jamos Chicken Hub.'),
@@ -34,7 +35,7 @@ function Checkout() {
       <div className="space-y-5 rounded-2xl border border-border p-6"><h2 className="font-display text-2xl text-primary">Your details</h2>
         {user && <button type="button" disabled={savedDetails.isPending} onClick={() => savedDetails.mutate({})} className="text-sm font-bold text-accent">{savedDetails.isPending ? 'Loading saved details…' : 'Use my saved details'}</button>}
         {savedDetails.error && <Failure error={savedDetails.error} />}
-        {field('customer_name', 'Customer name', true)}{field('phone', 'Telephone number', true, 25, 'tel')}{field('email', 'Email address (optional)', false, 255, 'email')}
+        {field('customer_name', 'Customer name', true)}<PhoneInput required label="Telephone number *" value={form.phone} onChange={phone => setForm({ ...form, phone })} />{field('email', 'Email address (optional)', false, 255, 'email')}
         <fieldset><legend className="mb-3 text-sm font-semibold">How would you like your order?</legend><div className="grid gap-3 sm:grid-cols-2">{(['collection', 'delivery'] as const).map(value => <label key={value} className={`cursor-pointer rounded-xl border p-4 ${form.fulfilment === value ? 'border-primary bg-secondary' : 'border-border'}`}><input type="radio" name="fulfilment" value={value} checked={form.fulfilment === value} onChange={() => setForm({ ...form, fulfilment: value })} className="mr-2" /><strong className="capitalize">{value}</strong><p className="mt-2 text-xs text-muted-foreground">{value === 'collection' ? 'Collect at Nabusugwe Trading Centre. No delivery fee.' : 'Request delivery. Staff confirms availability and the fee.'}</p></label>)}</div></fieldset>
         {form.fulfilment === 'delivery' && field('delivery_address', 'Delivery location and directions', true, 500)}
         {field('preferred_time', 'Preferred date / time (subject to confirmation)')}

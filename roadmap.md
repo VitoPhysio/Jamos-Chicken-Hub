@@ -11,7 +11,10 @@
 - [x] Phase 5: admin dashboard with tabs, order/payment/delivery-fee updates, bulk progress, product/stock editing (owner to verify signed in). Cancellation leaves stock for staff to adjust manually.
 - [x] Kitchen and Kits dish photos
 - [ ] WhatsApp automation: paused until WhatsApp Business is connected.
-- [ ] Add Kuroiler chicken to the shop (owner to supply price, sale type and stock; already named on the promo artwork)
+- [ ] Add Kuroiler chicken across the shop, home, Kitchen, Kits and bulk requests; temporary UGX 35,000 whole-bird price and zero stock pending owner confirmation
+- [ ] Admin polish: approved-only dashboard menu, clearer order interaction and correct international WhatsApp links; customer decision: submitted orders only, never live carts
+- [ ] Add explicit country-code phone entry to checkout, saved profiles and bulk requests
+- [ ] Commit optimized local copies of all site artwork and the logo to GitHub
 - [ ] Phase 6: Suppliers, expenses, sales reports
 - [ ] Phase 7: Android app (Capacitor) + notifications
 - Waiting on: real product list, prices and photos from owner; GitHub connection (Project settings → Git)
