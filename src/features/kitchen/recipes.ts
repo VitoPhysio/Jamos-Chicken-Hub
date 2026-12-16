@@ -1,9 +1,9 @@
-import img0 from '@/assets/jamos-classic-chicken-stew-dish.webp.asset.json';
-import img1 from '@/assets/chicken-in-groundnut-sauce-dish.webp.asset.json';
-import img2 from '@/assets/jamos-chicken-pilau-dish.webp.asset.json';
-import img3 from '@/assets/garlic-ginger-grilled-chicken-dish.webp.asset.json';
-import img4 from '@/assets/jamos-chicken-curry-dish.webp.asset.json';
-import img5 from '@/assets/jamos-chicken-vegetable-soup-dish.webp.asset.json';
+import img0 from '@/assets/jamos-classic-chicken-stew-dish.webp';
+import img1 from '@/assets/chicken-in-groundnut-sauce-dish.webp';
+import img2 from '@/assets/jamos-chicken-pilau-dish.webp';
+import img3 from '@/assets/garlic-ginger-grilled-chicken-dish.webp';
+import img4 from '@/assets/jamos-chicken-curry-dish.webp';
+import img5 from '@/assets/jamos-chicken-vegetable-soup-dish.webp';
 export type Recipe = {
   slug: string;
   title: string;
@@ -34,7 +34,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'jamos-classic-chicken-stew', title: 'JAMOS Classic Chicken Stew', category: 'Chicken stews',
     description: 'A rich tomato and onion stew with tender chicken, suited to an everyday family meal.',
-    image: img0.url,
+    image: img0,
     productSlug: 'whole-broiler', productName: 'Whole Dressed Broiler', chickenQuantity: '1 whole chicken, cut into portions', quantity: 1,
     servings: 4, prepTime: '20 minutes', cookTime: '45 minutes',
     ingredients: ['1 whole broiler chicken, portioned', '3 tablespoons cooking oil', '2 large onions, sliced', '4 tomatoes, chopped', '2 tablespoons tomato paste', '3 garlic cloves, crushed', '1 teaspoon grated ginger', '1 teaspoon salt', '½ teaspoon black pepper', '500ml water or chicken stock', '1 chopped green pepper'],
@@ -45,7 +45,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'chicken-in-groundnut-sauce', title: 'Chicken in Groundnut Sauce', category: 'Traditional Ugandan recipes',
     description: 'A comforting Ugandan-style local chicken dish finished with a creamy, savoury groundnut sauce.',
-    image: img1.url,
+    image: img1,
     productSlug: 'whole-local', productName: 'Whole Local Chicken', chickenQuantity: '1 whole local chicken, portioned', quantity: 1,
     servings: 4, prepTime: '15 minutes', cookTime: '60 minutes',
     ingredients: ['1 whole local chicken, portioned', '2 onions, chopped', '3 tomatoes, chopped', '2 garlic cloves, crushed', '250g smooth groundnut paste', '750ml water or stock', '1 teaspoon salt', '1 chopped carrot', '1 chopped green pepper'],
@@ -56,7 +56,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'jamos-chicken-pilau', title: 'JAMOS Chicken Pilau', category: 'Pilau and rice dishes',
     description: 'Fragrant one-pot rice with chicken, warming spices and caramelised onions.',
-    image: img2.url,
+    image: img2,
     productSlug: 'chicken-breast', productName: 'Chicken Breast', chickenQuantity: '1kg chicken breast, cubed', quantity: 1000,
     servings: 5, prepTime: '25 minutes', cookTime: '40 minutes',
     ingredients: ['1kg chicken breast, cubed', '500g long-grain rice', '3 tablespoons oil', '2 large onions, thinly sliced', '3 garlic cloves, crushed', '1 tablespoon grated ginger', '2 tablespoons pilau masala', '1 teaspoon salt', '1 litre hot chicken stock', '2 chopped tomatoes'],
@@ -67,7 +67,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'garlic-ginger-grilled-chicken', title: 'Garlic and Ginger Grilled Chicken', category: 'Grilled and roasted chicken',
     description: 'Juicy drumsticks marinated with garlic, ginger and lemon, then grilled until lightly charred.',
-    image: img3.url,
+    image: img3,
     productSlug: 'drumsticks', productName: 'Drumsticks', chickenQuantity: '1kg chicken drumsticks', quantity: 1000,
     servings: 4, prepTime: '15 minutes plus marinating', cookTime: '35 minutes',
     ingredients: ['1kg chicken drumsticks', '4 garlic cloves, crushed', '2 tablespoons grated ginger', '3 tablespoons lemon juice', '2 tablespoons cooking oil', '1 teaspoon salt', '1 teaspoon paprika', '½ teaspoon black pepper'],
@@ -78,7 +78,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'jamos-chicken-curry', title: 'JAMOS Chicken Curry', category: 'Chicken curries',
     description: 'Tender chicken in a gently spiced tomato curry, easy to adjust for mild or bold tastes.',
-    image: img4.url,
+    image: img4,
     productSlug: 'whole-broiler', productName: 'Whole Dressed Broiler', chickenQuantity: '1 whole chicken, portioned', quantity: 1,
     servings: 4, prepTime: '20 minutes', cookTime: '40 minutes',
     ingredients: ['1 whole broiler chicken, portioned', '2 tablespoons oil', '2 onions, chopped', '3 garlic cloves, crushed', '1 tablespoon grated ginger', '2 tablespoons curry powder', '4 tomatoes, blended', '400ml coconut milk', '1 teaspoon salt', '2 chopped carrots', 'Coriander leaves to serve'],
@@ -89,7 +89,7 @@ export const recipes: Recipe[] = [
   {
     slug: 'jamos-chicken-vegetable-soup', title: 'JAMOS Chicken Vegetable Soup', category: 'Chicken soups',
     description: 'A clear, nourishing soup with local chicken and colourful vegetables.',
-    image: img5.url,
+    image: img5,
     productSlug: 'whole-local', productName: 'Whole Local Chicken', chickenQuantity: '1 whole local chicken, portioned', quantity: 1,
     servings: 6, prepTime: '20 minutes', cookTime: '60 minutes',
     ingredients: ['1 whole local chicken, portioned', '2 litres water', '2 onions, chopped', '3 carrots, sliced', '2 potatoes, cubed', '2 tomatoes, chopped', '2 garlic cloves, crushed', '1 teaspoon grated ginger', '1 teaspoon salt', '100g shredded cabbage', 'Chopped spring onion to serve'],

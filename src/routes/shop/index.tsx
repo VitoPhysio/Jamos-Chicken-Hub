@@ -10,8 +10,8 @@ export const Route = createFileRoute("/shop/")({
     Promise.all([context.queryClient.ensureQueryData(categoriesQuery()), context.queryClient.ensureQueryData(productsQuery(deps.category))]),
   head: () => ({
     meta: [
-      { title: "Shop Chicken | Jamos Chicken Hub" },
-      { name: "description", content: "Broiler, local chicken and edible parts — buy by weight, whole bird or pack." },
+      { title: "Shop Broilers, Kuroilers & Local Chicken | JAMOS" },
+      { name: "description", content: "Broiler, Kuroiler, local chicken and edible parts — buy by weight, whole bird or pack." },
       { property: "og:title", content: "Shop Chicken | Jamos Chicken Hub" },
       { property: "og:description", content: "Buy chicken in the exact amount you need." },
       { property: "og:type", content: "website" },

@@ -1,19 +1,22 @@
-import breast from '@/assets/chicken-breast-drawing.webp.asset.json';
-import liver from '@/assets/chicken-liver-drawing.webp.asset.json';
-import drumsticks from '@/assets/drumsticks-drawing.webp.asset.json';
-import gizzards from '@/assets/gizzards-drawing.webp.asset.json';
-import broiler from '@/assets/whole-broiler-drawing.webp.asset.json';
-import local from '@/assets/whole-local-drawing.webp.asset.json';
-import wings from '@/assets/wings-pack-drawing.webp.asset.json';
+import breast from '@/assets/chicken-breast-drawing.webp';
+import liver from '@/assets/chicken-liver-drawing.webp';
+import drumsticks from '@/assets/drumsticks-drawing.webp';
+import gizzards from '@/assets/gizzards-drawing.webp';
+import broiler from '@/assets/whole-broiler-drawing.webp';
+import local from '@/assets/whole-local-drawing.webp';
+import kuroiler from '@/assets/kuroiler-chicken.webp';
+import wings from '@/assets/wings-pack-drawing.webp';
 
 const illustrations: Record<string, string> = {
-  'chicken-breast': breast.url,
-  'chicken-liver': liver.url,
-  drumsticks: drumsticks.url,
-  gizzards: gizzards.url,
-  'whole-broiler': broiler.url,
-  'whole-local': local.url,
-  'wings-pack': wings.url,
+  'chicken-breast': breast,
+  'chicken-liver': liver,
+  drumsticks,
+  gizzards,
+  'whole-broiler': broiler,
+  'whole-local': local,
+  'whole-kuroiler': kuroiler,
+  'kuroiler-meat': kuroiler,
+  'wings-pack': wings,
 };
 
 // Replace initial stock photography only; owner-provided images remain untouched.
